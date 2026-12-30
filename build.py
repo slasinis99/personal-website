@@ -37,9 +37,9 @@ bars=''.join(f'<li><span>{t["rank"]}</span><b>{E(t["team"])}</b><i><u style="wid
 games=''.join(f'<li><a href="{LA}/games/{E(g["id"])}"><b>{E(g["game"])}</b><span>{datetime.fromisoformat(g["day"]).strftime("%b %-d")}, {E(g["time"])}{", "+E(g["tv"]) if g["tv"] else ""}</span></a></li>' for g in A['games'])
 analytics=f'''<section class="court" id="analytics"><div class="w band"><h2>Lasinis Analytics: college basketball, rated daily</h2>
 <p>My ratings site estimates how many points better than an average opponent each team would be over 100 possessions, adjusted for who it has played.</p>
-<div class="two"><div><h3>Top net ratings</h3><ol class="bars">{bars}</ol></div><div><h3>Games to watch</h3>{'<ul class="plain">'+games+'</ul>' if games else '<p>No upcoming games are listed right now.</p>'}
+<div class="two"><div><h3>Top net ratings</h3><ol class="bars" id="bars">{bars}</ol></div><div><h3>Games to watch</h3>{'<ul class="plain" id="games">'+(games or '<li>No upcoming games are listed right now.</li>')+'</ul>'}
 <p class="links"><a href="{LA}/ratings">All ratings</a><a href="{LA}/games">Full schedule</a><a href="{LA}/about">How it works</a></p></div></div>
-<p class="stamp">From lasinisanalytics.com, {stamp}. Data provided by collegebasketballdata.com.</p></div></section>'''
+<p class="stamp">From lasinisanalytics.com, <span id="stamp">{stamp}</span>. Data provided by collegebasketballdata.com.</p></div></section>'''
 def proj(id,svg,t,d,links): return f'<article class="proj" id="{id}">{svg}<div><h2>{t}</h2>{d}<div class="links">{"".join(f"""<a href="{u}">{x}</a>""" for x,u in links)}</div></div></article>'
 G='https://github.com/slasinis99/'
 P=[proj('rsk',rsk,'RSK explorer','<p>The Robinson–Schensted–Knuth correspondence links matrices of nonnegative integers with pairs of tableaux. This app converts between the two, and two-rowed arrays, showing every step of row insertion or the matrix-ball construction.</p>',[('Open the app','http://rsk-webapp.stephenlasinis.com'),('Source code',G+'RSK-Web-App')]),

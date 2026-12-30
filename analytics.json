@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T12:38-06:00",
+ "at": "2026-12-30T14:02-06:00",
  "teams": [
   {
    "rank": 1,
@@ -67,13 +67,6 @@
    "tv": "ESPN"
   },
   {
-   "id": "376239",
-   "day": "2026-12-30",
-   "time": "1:00 PM CT",
-   "game": "New Haven at #20 Nebraska",
-   "tv": "BTN"
-  },
-  {
    "id": "376251",
    "day": "2026-12-30",
    "time": "5:00 PM CT",
@@ -93,6 +86,13 @@
    "time": "7:00 PM CT",
    "game": "George Washington at Loyola Chicago",
    "tv": "ESPN+"
+  },
+  {
+   "id": "376257",
+   "day": "2026-12-30",
+   "time": "7:00 PM CT",
+   "game": "Louisville at Virginia Tech",
+   "tv": "CW"
   }
  ]
 }

@@ -3,6 +3,7 @@
 - `build.py` holds the text of every page and writes them to `site/`.
 - `site/style.css` and `site/img/` hold the design and pictures.
 - `update_analytics.py` copies the top ratings and next games from lasinisanalytics.com into `analytics.json`.
-- `.github/workflows/publish.yml` rebuilds the site. It publishes only when the repository variable `SITE_LIVE` is `true`.
+- `worker.js` runs on Cloudflare. It fills in current ratings when someone visits Home or Projects.
+- `wrangler.jsonc` holds the Cloudflare settings.
 
-To see a change on your computer, run `python3 build.py` and open `site/index.html`.
+After editing `build.py`, run `python3 build.py` and commit the changed files in `site/`.
