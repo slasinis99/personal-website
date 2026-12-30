@@ -1,0 +1,98 @@
+{
+ "at": "2026-12-30T12:38-06:00",
+ "teams": [
+  {
+   "rank": 1,
+   "team": "Illinois",
+   "net": 34.33,
+   "off": 131.99,
+   "def": 97.66
+  },
+  {
+   "rank": 2,
+   "team": "Houston",
+   "net": 29.19,
+   "off": 122.44,
+   "def": 93.25
+  },
+  {
+   "rank": 3,
+   "team": "Duke",
+   "net": 26.42,
+   "off": 119.67,
+   "def": 93.25
+  },
+  {
+   "rank": 4,
+   "team": "Iowa State",
+   "net": 25.91,
+   "off": 115.19,
+   "def": 89.28
+  },
+  {
+   "rank": 5,
+   "team": "Utah State",
+   "net": 25.65,
+   "off": 122.75,
+   "def": 97.1
+  },
+  {
+   "rank": 6,
+   "team": "Vanderbilt",
+   "net": 25.4,
+   "off": 121.97,
+   "def": 96.57
+  },
+  {
+   "rank": 7,
+   "team": "Texas",
+   "net": 25.19,
+   "off": 122.17,
+   "def": 96.97
+  },
+  {
+   "rank": 8,
+   "team": "Miami",
+   "net": 24.79,
+   "off": 122.12,
+   "def": 97.32
+  }
+ ],
+ "games": [
+  {
+   "id": "376258",
+   "day": "2026-12-30",
+   "time": "6:30 PM CT",
+   "game": "#6 Duke at Georgia Tech",
+   "tv": "ESPN"
+  },
+  {
+   "id": "376239",
+   "day": "2026-12-30",
+   "time": "1:00 PM CT",
+   "game": "New Haven at #20 Nebraska",
+   "tv": "BTN"
+  },
+  {
+   "id": "376251",
+   "day": "2026-12-30",
+   "time": "5:00 PM CT",
+   "game": "#14 St. John's at Providence",
+   "tv": "FS1"
+  },
+  {
+   "id": "376243",
+   "day": "2026-12-30",
+   "time": "5:00 PM CT",
+   "game": "#15 USC at Purdue",
+   "tv": "BTN"
+  },
+  {
+   "id": "378317",
+   "day": "2026-12-30",
+   "time": "7:00 PM CT",
+   "game": "George Washington at Loyola Chicago",
+   "tv": "ESPN+"
+  }
+ ]
+}
