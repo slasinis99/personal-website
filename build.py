@@ -91,7 +91,7 @@ page('research','Research','Research by Stephen Lasinis on pinnacle sets of grap
 <div><h2>Presentations</h2><p><a href="https://sites.uwm.edu/ug-research-symposium-24/2024/04/01/pinnacles-on-graphs/">Pinnacles on Graphs</a>, poster, UWM Undergraduate Research Symposium, 2024.</p><p>Talk, UWM Graduate Student Colloquium.</p><p>I began this work as an Undergraduate Research Fellow with Dr. Pamela Harris, from August 2023 to May 2024.</p></div></div>''')
 
 page('resume','Resume','Resume of Stephen Lasinis: education, teaching, research, awards and skills.',
-'''<div class="w band"><h1>Resume</h1><h2>Education</h2><dl>
+'''<div class="w band"><h1>Resume</h1><p class="links noprint"><a href="stephen-lasinis-resume.pdf">Download the PDF</a></p><h2>Education</h2><dl>
 <dt>Fall 2026 to present</dt><dd><b>PhD, Mathematics</b>, University of Wisconsin–Milwaukee</dd>
 <dt>Fall 2024 to May 2026</dt><dd><b>MS, Mathematics</b>, University of Wisconsin–Milwaukee<p>Abstract algebra, real analysis, topology, measure theory, mapping class groups</p></dd>
 <dt>May 2024</dt><dd><b>BS, Applied Mathematics and Computer Science</b>, University of Wisconsin–Milwaukee<p>Math Club officer for two semesters</p></dd></dl></div>
