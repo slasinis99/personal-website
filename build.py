@@ -34,7 +34,7 @@ A=json.load(open(R+'/analytics.json')); at=datetime.fromisoformat(A['at']); E=ht
 stamp=at.strftime('%B %-d, %Y at %-I:%M %p')+' CT'
 mx=max(t['net'] for t in A['teams']); LA='https://lasinisanalytics.com'
 bars=''.join(f'<li><span>{t["rank"]}</span><b>{E(t["team"])}</b><i><u style="width:{max(t["net"],0)/mx*100:.1f}%"></u></i><em>{t["net"]:+.1f}</em></li>' for t in A['teams'])
-games=''.join(f'<li><a href="{LA}/games/{E(g["id"])}"><b>{E(g["game"])}</b><span>{datetime.fromisoformat(g["day"]).strftime("%b %-d")}, {E(g["time"])}{", "+E(g["tv"]) if g["tv"] else ""}</span></a></li>' for g in A['games'])
+games=''.join(f'<li><a href="{LA}/games/{E(g["id"])}"><b>{E(g["game"])}</b><span>{E(", ".join(x for x in (g["day"],g["time"],g["tv"]) if x))}</span></a></li>' for g in A['games'])
 analytics=f'''<section class="court" id="analytics"><div class="w band"><h2>Lasinis Analytics: college basketball, rated daily</h2>
 <p>My ratings site estimates how many points better than an average opponent each team would be over 100 possessions, adjusted for who it has played.</p>
 <div class="two"><div><h3>Top net ratings</h3><ol class="bars" id="bars">{bars}</ol></div><div><h3>Games to watch</h3>{'<ul class="plain" id="games">'+(games or '<li>No upcoming games are listed right now.</li>')+'</ul>'}

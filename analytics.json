@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T14:02-06:00",
+ "at": "2026-12-30T18:36-06:00",
  "teams": [
   {
    "rank": 1,
@@ -60,39 +60,39 @@
  ],
  "games": [
   {
-   "id": "376258",
-   "day": "2026-12-30",
-   "time": "6:30 PM CT",
-   "game": "#6 Duke at Georgia Tech",
-   "tv": "ESPN"
-  },
-  {
-   "id": "376251",
-   "day": "2026-12-30",
-   "time": "5:00 PM CT",
-   "game": "#14 St. John's at Providence",
-   "tv": "FS1"
-  },
-  {
-   "id": "376243",
-   "day": "2026-12-30",
-   "time": "5:00 PM CT",
-   "game": "#15 USC at Purdue",
-   "tv": "BTN"
-  },
-  {
    "id": "378317",
-   "day": "2026-12-30",
+   "day": "Dec 30",
    "time": "7:00 PM CT",
    "game": "George Washington at Loyola Chicago",
    "tv": "ESPN+"
   },
   {
    "id": "376257",
-   "day": "2026-12-30",
+   "day": "Dec 30",
    "time": "7:00 PM CT",
    "game": "Louisville at Virginia Tech",
    "tv": "CW"
+  },
+  {
+   "id": "378312",
+   "day": "Dec 30",
+   "time": "7:00 PM CT",
+   "game": "VCU at St. Bonaventure",
+   "tv": "CBSSN"
+  },
+  {
+   "id": "376249",
+   "day": "Dec 30",
+   "time": "7:00 PM CT",
+   "game": "Colorado State at Wisconsin",
+   "tv": "BTN"
+  },
+  {
+   "id": "376253",
+   "day": "Dec 30",
+   "time": "7:00 PM CT",
+   "game": "Xavier at Georgetown",
+   "tv": "FS1"
   }
  ]
 }

@@ -4,7 +4,6 @@ const LA = 'https://lasinisanalytics.com';
 const esc = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const text = s => s.replace(/<[^>]+>/g, '').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
   .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
-const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 export function parse(page, now = new Date()) {
   const table = page.match(/<table[^>]*ratings-data-table[\s\S]*?<\/table>/)?.[0] ?? '';
@@ -13,11 +12,18 @@ export function parse(page, now = new Date()) {
   if (teams.length < 8) throw new Error('ratings table not found');
   const top = Math.max(...teams.map(t => +t[2]));
   const bars = teams.map(([rank, team, net]) => `<li><span>${esc(rank)}</span><b>${esc(team)}</b><i><u style="width:${(Math.max(+net, 0) / top * 100).toFixed(1)}%"></u></i><em>${+net < 0 ? '' : '+'}${(+net).toFixed(1)}</em></li>`).join('');
-  const games = [...page.matchAll(/<a href="\/games\/(\d+)"[^>]*data-live-context="home"[^>]*>([\s\S]*?)<\/a>/g)].filter(g => !g[2].includes('LIVE')).slice(0, 5).map(([, id, b]) => {
-    const [day, time] = text(b.match(/upcoming-game-meta">([\s\S]*?)<\/span>/)?.[1] ?? '').split(' · ');
-    const [, m, d] = (day ?? '').split('-'), tv = text(b.match(/game-media-line">([\s\S]*?)<\/span>/)?.[1] ?? '');
-    return `<li><a href="${LA}/games/${id}"><b>${esc(text(b.match(/<strong>([\s\S]*?)<\/strong>/)?.[1] ?? ''))}</b><span>${months[m - 1]} ${+d}, ${esc(time ?? '')}${tv ? ', ' + esc(tv) : ''}</span></a></li>`;
-  }).join('') || '<li>No upcoming games are listed right now.</li>';
+  // The home page lists each game as <a href="/games/ID" data-away-team data-home-team>, best matchup first.
+  const day = text(page.match(/data-upcoming-section[\s\S]*?<span class="muted tiny">([\s\S]*?)<\/span>/)?.[1] ?? '').match(/[A-Z][a-z]{2} \d{1,2}\b/)?.[0];
+  const games = [...page.matchAll(/<a\b([^>]*href="\/games\/(\d+)"[^>]*data-live-context="home"[^>]*)>([\s\S]*?)<\/a>/g)].slice(0, 5).map(([, attrs, id, body]) => {
+    const [away, home] = ['away', 'home'].map(k => text(attrs.match(new RegExp(`data-${k}-team="([^"]*)"`))?.[1] ?? ''));
+    if (!away || !home) return '';
+    const names = [...body.matchAll(/<strong>([\s\S]*?)<\/strong>/g)].map(m => m[1]);
+    const rank = i => { const r = text(names[i]?.match(/ap-rank">([\s\S]*?)<\/span>/)?.[1] ?? '').replace('#', ''); return r ? `#${r} ` : ''; };
+    const [time, tv] = [...body.matchAll(/<span>([^<]*)<\/span>/g)].map(m => text(m[1]));
+    const live = /class="live-now"(?![^>]*\bhidden\b)[^>]*>/.test(body);
+    const when = [...(live ? ['Live now'] : [day, time]), tv].filter(Boolean).join(', ');
+    return `<li><a href="${LA}/games/${id}"><b>${esc(`${rank(0)}${away} at ${rank(1)}${home}`)}</b><span>${esc(when)}</span></a></li>`;
+  }).join('') || (page.includes('data-upcoming-section') ? `<li><a href="${LA}/games"><b>See the latest games on Lasinis Analytics</b></a></li>` : '<li>No upcoming games are listed right now.</li>');
   const stamp = now.toLocaleString('en-US', { timeZone: 'America/Chicago', dateStyle: 'long', timeStyle: 'short' }) + ' CT';
   return { bars, games, stamp };
 }
